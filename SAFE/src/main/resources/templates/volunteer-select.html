@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">봉사 사이트 선택</title>
+    <link rel="stylesheet" href="/css/index.css">
+    <style>
+        /* 봉사 선택 페이지 전용 스타일 */
+        .select-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            min-height: 60vh; /* 푸터 밀림 방지 */
+        }
+        .site-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+            transition: box-shadow 0.3s;
+            background-color: #fff;
+        }
+        .site-card:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+        .site-card h2 {
+            margin-top: 0;
+            color: #e74c3c;
+            font-size: 1.5em;
+        }
+        .site-card p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        .site-card a {
+            float: right;
+            background-color: #2ecc71;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .site-card a:hover {
+            background-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="index :: mainHeader"></div>
+
+<div class="select-container">
+    <h1>원하시는 봉사 사이트를 선택해주세요 🤝</h1>
+    <p>아래 링크를 통해 외부 봉사 플랫폼으로 이동하여 자세한 내용을 확인하고 신청할 수 있습니다.</p>
+
+    <div th:each="site : ${sites}" class="site-card">
+        <h2 th:text="${site.name}">사이트 이름</h2>
+        <a th:href="${site.url}" target="_blank">사이트 바로가기</a>
+        <p th:text="${site.description}">사이트 설명</p>
+    </div>
+</div>
+
+<div th:replace="index :: mainFooter"></div>
+
+</body>
+</html>

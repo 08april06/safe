@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title} + ' | SAFE'">후원 완료 | SAFE</title>
+
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/donate.css}">
+</head>
+<body>
+
+<div th:replace="~{index :: mainHeader}"></div>
+
+<div class="donation-process-container">
+    <h2 style="color: #28a745;">후원이 성공적으로 완료되었습니다!</h2>
+    <p class="subtitle" th:text="${successMsg}">따뜻한 마음을 전달해 주셔서 진심으로 감사드립니다.</p>
+
+    <div class="completion-details">
+        <h3>후원 내역</h3>
+        <p><strong>대상:</strong> <span th:text="${targetName}"></span></p>
+        <p><strong>금액:</strong> <span th:text="${#numbers.formatDecimal(finalAmount, 0, 'COMMA', 0, 'POINT')} + '원'"></span></p>
+        <p><strong>후원자:</strong> <span th:text="${loggedInUser != null ? loggedInUser + '님' : '익명'}"></span></p>
+    </div>
+
+    <div class="completion-actions">
+        <a href="/" class="submit-button primary-button">메인 페이지로 돌아가기</a>
+        <a href="/mypage" class="submit-button secondary-button">마이페이지에서 확인</a>
+    </div>
+</div>
+
+<div th:replace="~{index :: mainFooter}"></div>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">마이페이지</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <style>
+        .mypage-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            min-height: 70vh;
+        }
+        .mypage-container h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #e74c3c;
+        }
+        .mypage-container h2 {
+            color: #2ecc71;
+            border-left: 5px solid #2ecc71;
+            padding-left: 10px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+        .data-table th {
+            background-color: #f2f2f2;
+            color: #555;
+            font-weight: bold;
+        }
+        .data-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .empty-message {
+            padding: 20px;
+            text-align: center;
+            color: #999;
+            border: 1px dashed #ccc;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .cheer-content {
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{index :: mainHeader}"></div>
+
+<div class="mypage-container">
+    <h1 th:text="${loggedInUser} + '님의 마이페이지'">마이페이지</h1>
+
+    <h2>💰 후원 내역</h2>
+    <div th:if="${#lists.isEmpty(donationList)}" class="empty-message">
+        후원 내역이 없습니다.
+    </div>
+
+    <table th:unless="${#lists.isEmpty(donationList)}" class="data-table">
+        <thead>
+        <tr>
+            <th>후원 일자</th>
+            <th>후원 대상</th>
+            <th>후원 금액</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="donation : ${donationList}">
+            <td th:text="${donation.donationDate}">2025.11.19 10:30</td>
+            <td th:text="${donation.targetName}">미지정 (대상 정보 없음)</td>
+            <td><span th:text="${#numbers.formatDecimal(donation.amount, 0, 'COMMA', 0, 'POINT')}">10,000</span>원</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>📣 응원글 내역</h2>
+    <div th:if="${#lists.isEmpty(cheerList)}" class="empty-message">
+        작성하신 응원글이 없습니다.
+    </div>
+
+    <table th:unless="${#lists.isEmpty(cheerList)}" class="data-table">
+        <thead>
+        <tr>
+            <th style="width: 15%;">작성 일자</th>
+            <th style="width: 15%;">응원 대상</th>
+            <th style="width: 70%;">응원 메시지</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="cheer : ${cheerList}">
+            <td th:text="${cheer.messageDate}">2025.11.15 10:30</td>
+            <td th:text="${cheer.targetType}">미지정 (대상 정보 없음)</td>
+            <td class="cheer-content" th:text="${cheer.message}">메시지 내용</td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<div th:replace="~{index :: mainFooter}"></div>
+
+</body>
+</html>

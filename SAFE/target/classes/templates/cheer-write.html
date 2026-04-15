@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${title}">응원 편지 쓰기</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+
+<h2 class="text-center mb-4" th:text="${targetIcon} + ' ' + ${targetName} + ' 응원 편지 쓰기'">응원 편지 쓰기</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <form th:action="@{/send-message}" method="post">
+            <input type="hidden" name="targetType" th:value="${targetType}">
+
+            <div class="form-group">
+                <label for="senderName">보내는 분:</label>
+                <input type="text" id="senderName" class="form-control" th:value="${loggedInUser}" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="messageContent">응원 메시지:</label>
+                <textarea id="messageContent" name="messageContent" rows="8" class="form-control" required placeholder="진심을 담은 응원 메시지를 작성해 주세요."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-block mt-4">메시지 보내기</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

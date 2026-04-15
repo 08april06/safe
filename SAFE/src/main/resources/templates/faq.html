@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>자주 묻는 질문 (FAQ) | SAFE</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/faq.css}">
+</head>
+<body>
+
+<div th:replace="~{index :: mainHeader}"></div>
+
+<div class="faq-container">
+    <h1>자주 묻는 질문 (FAQ)</h1>
+    <p class="subtitle">SAFE 플랫폼 이용에 궁금한 점을 해결해 드립니다.</p>
+
+    <div class="faq-section">
+        <h2 class="section-title">💰 후원 및 결제 관련</h2>
+
+        <details class="faq-item">
+            <summary class="faq-question">Q. 후원금은 어떻게 사용되나요?</summary>
+            <div class="faq-answer">
+                <p>후원금은 경찰관, 소방관 등 영웅들의 **복지 향상, 치료비, 노후 장비 교체, 심리 상담 지원** 등 현장에서 실질적으로 필요한 곳에 투명하게 사용됩니다. 자세한 내역은 매분기 '후원금 사용 보고' 페이지에서 확인하실 수 있습니다.</p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary class="faq-question">Q. 후원금 전달 주기는 어떻게 되나요?</summary>
+            <div class="faq-answer">
+                <p>SAFE에 모인 후원금은 매월 1일 정산되어 해당 월의 10일까지 지정된 단체 및 대상자에게 일괄 전달됩니다. 전달 내역은 이메일로도 안내해 드립니다.</p>
+            </div>
+        </details>
+    </div>
+
+    <div class="faq-section">
+        <h2 class="section-title">📣 응원 및 메시지 관련</h2>
+
+        <details class="faq-item">
+            <summary class="faq-question">Q. 작성한 응원 메시지는 정말 전달되나요?</summary>
+            <div class="faq-answer">
+                <p>네, 전달됩니다. SAFE는 응원글을 모아 정기적으로 인쇄 또는 디지털 형태로 제작하여, 경찰청, 소방청 등 관련 기관을 통해 현장의 영웅들에게 직접 전달하고 있습니다. 영웅들에게 큰 힘이 됩니다!</p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary class="faq-question">Q. 부적절한 응원글은 어떻게 관리되나요?</summary>
+            <div class="faq-answer">
+                <p>모든 응원글은 AI 및 운영진의 필터링을 거쳐 부적절한 내용이 포함된 경우 자동으로 삭제되거나 반려됩니다. 깨끗한 응원 문화를 위해 노력하고 있습니다.</p>
+            </div>
+        </details>
+    </div>
+
+</div>
+
+<div th:replace="~{index :: mainFooter}"></div>
+
+<script>
+    // FAQ 아코디언 기능 (선택사항: CSS만으로도 가능)
+    // details 태그를 사용하여 JavaScript 없이도 기본적인 아코디언 구현 가능
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+/* 기본 설정 */
+body {
+    background-color: gray; /* 회색 배경 */
+    margin: 0;
+    padding: 0;
+}
+
+/* --- 1. 헤더 스타일 (적용됨) --- */
+.logo {
+    height: 60px;
+    flex-shrink: 0;
+    display: block;
+}
+
+.header-container { /* 클래스 선택자 사용으로 안정화 */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background-color: white; /* 흰색 배경 */
+    height: 60px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.menu {
+    display: flex;
+    gap: 50px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.menu a {
+    font-size: 24px;
+    text-decoration: none;
+    color: black;
+    cursor: pointer;
+}
+
+.menu a:hover {
+    color: #007bff;
+}
+
+.account {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin: 0;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.account > div {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.account a {
+    font-size: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    color: black;
+    cursor: pointer;
+}
+
+.account a:hover {
+    color: #007bff;
+}
+
+.account span {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* --- 2. 메인 본문 스타일 (hero-section) --- */
+
+.hero-section { /* index.html의 본문 영역 */
+    position: relative;
+    width: 95%;
+    max-width: 1500px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-section .hero-background-image {
+    width: 100%;
+    height: 750px;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.4); /* 텍스트 가독성을 위한 오버레이 */
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    text-decoration: none;
+    font-size: 1.5em;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.donate-button {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.donate-button:hover {
+    background-color: #c0392b;
+}
+
+.cheer-button {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.cheer-button:hover {
+    background-color: #27ae60;
+}
+
+.status-bar {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1.1em;
+}
+
+.status-bar span {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* --- 3. 푸터 스타일 (누락된 부분) --- */
+
+.footer-container {
+    background-color: #333;
+    color: #f4f4f4;
+    padding: 40px 0;
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    flex-wrap: wrap; /* 작은 화면 대응 */
+}
+
+.footer-section {
+    flex-basis: 25%;
+    min-width: 200px;
+    margin-bottom: 20px;
+}
+
+.footer-section h3 {
+    color: #2ecc71;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li a, .footer-contact p a {
+    color: #ccc;
+    text-decoration: none;
+    line-height: 1.8;
+}
+
+.footer-section ul li a:hover, .footer-contact p a:hover {
+    color: #fff;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #444;
+    font-size: 0.9em;
+}
+
+.footer-bottom p {
+    margin: 0;
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${title}">응원 대상 선택</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+
+<h2 class="text-center mb-4">어떤 분들을 응원하시겠어요?</h2>
+
+<form th:action="@{/write-message}" method="post" class="text-center">
+    <div class="row justify-content-center">
+
+        <div class="col-md-4 mb-3">
+            <button type="submit" name="target" value="firefighter" class="btn btn-danger btn-lg w-75 p-4">
+                <span style="font-size: 2em;">👨‍🚒</span><br>
+                소방관 응원하기
+            </button>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <button type="submit" name="target" value="police" class="btn btn-primary btn-lg w-75 p-4">
+                <span style="font-size: 2em;">👮‍♀️</span><br>
+                경찰관 응원하기
+            </button>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <button type="submit" name="target" value="volunteer" class="btn btn-success btn-lg w-75 p-4">
+                <span style="font-size: 2em;">🤝</span><br>
+                자원봉사자 응원하기
+            </button>
+        </div>
+
+    </div>
+</form>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${title}">응원 완료</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+
+<div class="alert alert-success text-center mt-5" role="alert">
+    <h4 class="alert-heading">응원 메시지 전달 완료!</h4>
+    <p class="lead" th:text="${targetName} + ' 분들에게 당신의 따뜻한 마음이 전달되었습니다.'"></p>
+    <hr>
+</div>
+
+<div class="text-center mt-4">
+    <a th:href="@{/}" class="btn btn-primary">메인 페이지로 돌아가기</a>
+</div>
+</body>
+</html>

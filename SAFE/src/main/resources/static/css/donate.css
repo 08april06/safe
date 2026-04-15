@@ -1,0 +1,249 @@
+/* src/main/resources/static/css/donate.css */
+
+/* ============================================== */
+/* 1. 후원 대상 선택 및 금액 입력 스타일 (donate.html, process-donation.html) */
+/* ============================================== */
+
+/* 후원 대상 선택 카드 스타일 (donate.html) */
+.donate-selection-container {
+    max-width: 1000px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.donate-selection-container h2 {
+    color: #e74c3c;
+    margin-bottom: 10px;
+    font-size: 2em;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+.target-cards-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.target-card {
+    display: block;
+    cursor: pointer;
+    border: 3px solid #ddd;
+    border-radius: 10px;
+    transition: all 0.3s;
+    width: 300px;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+.target-card:hover {
+    border-color: #2ecc71;
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.5);
+}
+
+.target-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+/* 선택되었을 때 스타일 */
+.target-card input[type="radio"]:checked + .card-content {
+    background-color: #e8f9e8; /* 연한 녹색 배경 */
+    border: 1px solid #2ecc71;
+}
+
+.target-card input[type="radio"]:checked ~ .select-button {
+    background-color: #2ecc71;
+    color: white;
+    content: "선택됨";
+}
+
+.card-content h3 {
+    color: #333;
+    margin-top: 0;
+}
+
+.card-content p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.select-button {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.next-step-button {
+    background-color: #e74c3c;
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.3em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 80%;
+    max-width: 400px;
+}
+
+.next-step-button:hover {
+    background-color: #c0392b;
+}
+
+
+/* --- 후원 금액/결제 입력 부분 스타일 (process-donation.html) --- */
+
+.donate-input-container {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.donate-input-container h2 {
+    color: #e74c3c;
+    margin-bottom: 10px;
+    font-size: 2em;
+}
+
+/* subtitle은 공통 사용 */
+
+.amount-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.form-group {
+    width: 80%;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 1.1em;
+}
+
+.form-group input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 1.2em;
+    transition: border-color 0.3s;
+    text-align: right;
+}
+
+.form-group input[type="number"]:focus {
+    border-color: #e74c3c;
+    outline: none;
+}
+
+.submit-button {
+    /* submit-button은 아래에서 재정의 됩니다. */
+    background-color: #2ecc71;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.3em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 80%;
+    margin-top: 20px;
+}
+
+.submit-button:hover {
+    background-color: #27ae60;
+}
+
+
+/* ============================================== */
+/* 2. 후원 완료 페이지 스타일 (donation-completed.html) - 기존 유효성 검증된 코드 */
+/* ============================================== */
+
+.donation-process-container {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: #f7f7f7;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.donation-process-container h2 {
+    margin-bottom: 20px;
+}
+
+.completion-details {
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    width: 90%;
+    text-align: left;
+}
+
+.completion-details h3 {
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* 버튼 그룹 컨테이너 */
+.completion-actions {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* submit-button 재정의 (완료 페이지 버튼 전용) */
+.submit-button {
+    /* inline-block으로 재정의하여 두 버튼을 나란히 배치 */
+    display: inline-block;
+    text-decoration: none;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0 10px;
+    width: 45%;
+    max-width: 250px;
+}
+
+.primary-button {
+    background-color: #007bff; /* 메인 페이지 버튼 색상 */
+    color: white;
+}
+
+.secondary-button {
+    background-color: #6c757d; /* 마이페이지 버튼 색상 */
+    color: white;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>후원 대상 선택 | SAFE</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/donate.css}">
+</head>
+<body>
+
+<div th:replace="~{index :: mainHeader}"></div>
+
+<div class="donate-selection-container">
+    <h2>어떤 분들을 응원하고 싶으신가요?</h2>
+    <p class="subtitle">따뜻한 마음을 전달할 후원 대상을 선택해 주세요.</p>
+
+    <form action="/process-donation" method="POST" class="target-form">
+        <div class="target-cards-wrapper">
+
+            <label for="target-firefighter" class="target-card">
+                <input type="radio" id="target-firefighter" name="target" value="firefighter" required>
+                <div class="card-content">
+                    <h3>소방관 후원하기</h3>
+                    <p>국민의 안전을 위해 헌신하는 소방관들에게 힘이 되어주세요.</p>
+                    <span class="select-button">선택하기</span>
+                </div>
+            </label>
+
+            <label for="target-police" class="target-card">
+                <input type="radio" id="target-police" name="target" value="police" required>
+                <div class="card-content">
+                    <h3>경찰관 후원</h3>
+                    <p>우리 사회의 질서와 치안을 지키는 경찰관들을 응원해 주세요.</p>
+                    <span class="select-button">선택하기</span>
+                </div>
+            </label>
+        </div>
+
+        <button type="submit" class="next-step-button">다음 단계로 이동</button>
+    </form>
+</div>
+
+<div th:replace="~{index :: mainFooter}"></div>
+
+</body>
+</html>

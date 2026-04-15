@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">SAFE</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+
+<div th:fragment="mainHeader" class="header-container">
+    <a href="/">
+        <img th:src="@{/images/SAFE.png}" alt="SAFE 로고" class="logo">
+    </a>
+
+    <div class="menu">
+        <a href="/donate">후원하기</a>
+        <a href="/cheer">응원하기</a>
+        <a href="/volunteer">봉사신청</a>
+        <a th:href="@{/about/faq}">알아보기</a>
+    </div>
+    <div class="account">
+        <div th:if="${loggedInUser == null}">
+            <a href="/signup">회원가입</a>
+            <a href="/login">로그인</a>
+        </div>
+        <div th:if="${loggedInUser != null}">
+            <a href="/mypage" style="font-weight: bold; margin-right: 10px;">마이페이지</a>
+            <span th:text="${loggedInUser} + '님 환영합니다!'"></span>
+            <a href="/logout">로그아웃</a>
+        </div>
+    </div>
+</div>
+
+<div class="hero-section">
+    <img th:src="@{/images/image 1.png}" alt="영웅들의 이미지" class="hero-background-image">
+
+    <div class="hero-content">
+        <h1>세상을 지키는 영웅들에게, 당신의 마음을 전하세요.</h1>
+        <p>경찰관, 소방관, 자원봉사자분들의 헌신에 감사하며 후원과 응원으로 힘이 되어주세요.</p>
+
+        <div class="cta-buttons">
+            <a th:href="@{/donate}" class="cta-button donate-button">💰 후원하기</a>
+            <a th:href="@{/cheer}" class="cta-button cheer-button">📣 응원하기</a>
+        </div>
+
+        <div class="status-bar">
+            <p>현재까지 <span th:text="${#numbers.formatDecimal(cheerCount, 0, 'COMMA', 0, 'POINT')}">12,345</span>건의 응원이 전달되었습니다.</p>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="mainFooter" class="footer-container">
+    <div class="footer-content">
+        <div class="footer-section footer-contact">
+            <h3>SAFE</h3>
+            <p>세상을 지키는 영웅들을 위한 플랫폼</p>
+            <p>주소: 서울특별시 영웅구 희망동 123-45</p>
+            <p>이메일: <a href="mailto:contact@safe.org">contact@safe.org</a></p>
+            <p>대표 전화: 02-1234-5678</p>
+        </div>
+
+        <div class="footer-section footer-links">
+            <h3>주요 메뉴</h3>
+            <ul>
+                <li><a href="/donate">후원하기</a></li>
+                <li><a href="/cheer">응원하기</a></li>
+                <li><a href="/volunteer">봉사신청</a></li>
+                <li><a href="#">알아보기</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section footer-legal">
+            <h3>법적 고지</h3>
+            <ul>
+                <li><a href="#">이용약관</a></li>
+                <li><a href="#">개인정보처리방침</a></li>
+                <li><a href="#">후원금 사용 안내</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2025 SAFE. All rights reserved. | 등록번호: 123-45-67890</p>
+    </div>
+</div>
+
+</body>
+</html>

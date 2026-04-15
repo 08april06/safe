@@ -1,0 +1,102 @@
+/* 기본 설정 */
+body {
+    background-color: gray;
+    margin: 0;
+    padding: 0;
+}
+
+/* 로고 스타일 (중복되지만 유지) */
+.logo {
+    height: 60px;
+    flex-shrink: 0;
+    display: block; /* a 태그를 블록 요소처럼 다루어 레이아웃 안정화 */
+}
+
+/* 🟢 수정된 부분: 헤더/메뉴바 전체 컨테이너 스타일 */
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background-color: white;
+    height: 60px; /* 로고 높이에 맞춤 */
+    flex-shrink: 0;
+}
+
+/* 메뉴 링크 그룹 */
+.menu {
+    display: flex;
+    gap: 50px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.menu a {
+    font-size: 24px;
+    text-decoration: none;
+    color: black;
+    cursor: pointer;
+}
+
+.menu a:hover {
+    color: #007bff;
+}
+
+/* 계정 링크/정보 그룹 */
+.account {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin: 0;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.account > div {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.account a {
+    font-size: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    color: black;
+    cursor: pointer;
+}
+
+.account a:hover {
+    color: #007bff;
+}
+
+.account span {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.image-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.image-box {
+    width: 95%; /* 가로폭 줄이기 (원래 100%) */
+    max-width: 1500px; /* 너무 커지지 않게 제한 */
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 0;
+}
+
+.image-box img {
+    width: 100%;
+    height: 750px; /* 세로 길이 늘리기 */
+    object-fit: cover;
+    display: block;
+}
+
+/* (주의: 푸터 관련 CSS는 여기에 없으므로, 푸터 CSS는 .footer-container 클래스로 잘 정의되어 있다고 가정합니다.) */
